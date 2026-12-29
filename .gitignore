@@ -1,0 +1,15 @@
+# Environments and caches
+venv/
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+.streamlit/secrets.toml
+
+# Files the training notebook creates
+checkpoints/
+results.zip
+notebooks/data/
+notebooks/results/

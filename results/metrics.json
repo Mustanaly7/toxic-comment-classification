@@ -1,0 +1,159 @@
+{
+  "smoke_test": false,
+  "task": "binary toxic comment classification (0 = not toxic, 1 = toxic)",
+  "dataset": {
+    "name": "Jigsaw Toxic Comment Classification Challenge",
+    "sha256": "bd4084611bd27c939ba98e5e63bc3e5a2c1a4e99477dcba46c829e4c986c429d",
+    "rows": 159571,
+    "rows_with_a_relative": 21857
+  },
+  "splits": {
+    "train": {
+      "comments": 121075,
+      "toxic": 12118
+    },
+    "val": {
+      "comments": 15099,
+      "toxic": 1591
+    },
+    "test": {
+      "comments": 22549,
+      "toxic": 2395
+    }
+  },
+  "training": {
+    "model": "distilbert/distilbert-base-uncased",
+    "revision": "12040accade4e8a0f71eabdb258fecc2e7e948be",
+    "max_length": 128,
+    "learning_rate": 2e-05,
+    "batch_size": 32,
+    "max_epochs": 4,
+    "epochs_run": 3,
+    "best_epoch": 2,
+    "seed": 42,
+    "class_weights": [
+      0.5555999875068665,
+      4.995699882507324
+    ],
+    "raw_threshold_mapped_to_0.5": 0.9408,
+    "baseline_threshold": 0.6009
+  },
+  "validation": {
+    "pr_auc": 0.927,
+    "roc_auc": 0.9854,
+    "f1": 0.8535,
+    "precision": 0.8831,
+    "recall": 0.8259,
+    "mcc": 0.8375,
+    "balanced_accuracy": 0.9065,
+    "accuracy": 0.9701,
+    "weighted_f1": 0.9697
+  },
+  "test": {
+    "Always \"not toxic\"": {
+      "pr_auc": 0.1062,
+      "roc_auc": 0.5,
+      "f1": 0.0,
+      "precision": 0.0,
+      "recall": 0.0,
+      "mcc": 0.0,
+      "balanced_accuracy": 0.5,
+      "accuracy": 0.8938,
+      "weighted_f1": 0.8437
+    },
+    "TF-IDF + logistic regression": {
+      "pr_auc": 0.8772,
+      "roc_auc": 0.9722,
+      "f1": 0.7861,
+      "precision": 0.7574,
+      "recall": 0.8171,
+      "mcc": 0.7603,
+      "balanced_accuracy": 0.893,
+      "accuracy": 0.9528,
+      "weighted_f1": 0.9536
+    },
+    "DistilBERT": {
+      "pr_auc": 0.9311,
+      "roc_auc": 0.9864,
+      "f1": 0.8509,
+      "precision": 0.8724,
+      "recall": 0.8305,
+      "mcc": 0.834,
+      "balanced_accuracy": 0.908,
+      "accuracy": 0.9691,
+      "weighted_f1": 0.9688
+    }
+  },
+  "test_95_intervals": {
+    "pr_auc": {
+      "DistilBERT": [
+        0.9242,
+        0.9382
+      ],
+      "DistilBERT minus baseline": [
+        0.0466,
+        0.0626
+      ]
+    },
+    "f1": {
+      "DistilBERT": [
+        0.8416,
+        0.8627
+      ],
+      "DistilBERT minus baseline": [
+        0.053,
+        0.0772
+      ]
+    }
+  },
+  "test_confusion_matrix": {
+    "rows_actual_cols_predicted": [
+      "not toxic",
+      "toxic"
+    ],
+    "values": [
+      [
+        19863,
+        291
+      ],
+      [
+        406,
+        1989
+      ]
+    ]
+  },
+  "test_brier_score": 0.0254,
+  "test_recall_by_type": {
+    "toxic": {
+      "comments": 2249,
+      "recall": 0.8435
+    },
+    "threat": {
+      "comments": 58,
+      "recall": 0.8793
+    },
+    "identity_hate": {
+      "comments": 204,
+      "recall": 0.9461
+    },
+    "insult": {
+      "comments": 1193,
+      "recall": 0.9631
+    },
+    "obscene": {
+      "comments": 1255,
+      "recall": 0.9673
+    },
+    "severe_toxic": {
+      "comments": 240,
+      "recall": 1.0
+    }
+  },
+  "environment": {
+    "python": "3.13.18",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.17.0",
+    "scikit_learn": "1.6.1",
+    "device": "Tesla T4"
+  }
+}
